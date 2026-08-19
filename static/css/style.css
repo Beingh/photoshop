@@ -1,0 +1,260 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #edf1f4;
+    color: #1f2937;
+}
+
+.app {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+header {
+    margin-bottom: 20px;
+}
+
+header h1 {
+    margin: 0 0 6px;
+    font-size: 30px;
+}
+
+header p {
+    margin: 0;
+    color: #64748b;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 300px minmax(380px, 1fr) minmax(330px, 430px);
+    gap: 18px;
+    align-items: start;
+}
+
+.panel {
+    background: white;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.08);
+}
+
+.panel h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+}
+
+.control-group {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 16px;
+    margin-top: 18px;
+}
+
+.upload {
+    display: block;
+    border: 2px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    color: #475569;
+}
+
+.upload:hover {
+    border-color: #64748b;
+}
+
+.upload input {
+    display: none;
+}
+
+.presets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+
+button {
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.presets button {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.presets button:hover {
+    background: #e2e8f0;
+}
+
+.fields {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.fields label {
+    flex: 1;
+    font-size: 13px;
+    color: #64748b;
+}
+
+input[type="number"] {
+    width: 100%;
+    margin-top: 5px;
+    padding: 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.dimensions.is-locked {
+    opacity: 0.62;
+}
+
+small, .hint {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.info {
+    font-size: 13px;
+    color: #475569;
+}
+
+.crop-stage {
+    width: 100%;
+    min-height: 420px;
+    background: #111827;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#cropCanvas {
+    max-width: 100%;
+    max-height: 620px;
+    display: block;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.zoom {
+    display: block;
+    margin-top: 14px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.zoom input {
+    width: 100%;
+}
+
+.crop-actions {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.primary {
+    background: #2563eb;
+    color: white;
+}
+
+.primary:hover { background: #1d4ed8; }
+
+.primary:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.status {
+    margin-top: 10px;
+    font-size: 13px;
+    min-height: 20px;
+}
+
+.preview-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.preview-heading h2 {
+    margin-bottom: 4px;
+}
+
+.badge {
+    height: fit-content;
+    background: #e2e8f0;
+    border-radius: 999px;
+    padding: 6px 9px;
+    font-size: 12px;
+}
+
+.a4-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    background: #f1f5f9;
+    border-radius: 8px;
+}
+
+.a4-page {
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 210 / 297;
+    background: white;
+    border: 1px solid #cbd5e1;
+    position: relative;
+    overflow: hidden;
+    padding: var(--margin, 3.8095%);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+.a4-photo {
+    position: absolute;
+    border: 1px solid #111827;
+    background: #d9dee7;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+@media (max-width: 1100px) {
+    .layout {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .preview-panel {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 750px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-panel {
+        grid-column: auto;
+    }
+}
